@@ -1,0 +1,41 @@
+VERIFICACION FORMAL FINAL EN LEAN 4.36.0 + MATHLIB
+==================================================
+Teorema #595 de MILO — identidad_reducida_gz_c2 (Seccion 8.10)
+Autor: Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local (Honda, Tolima): 2026-12-22 13:22:00
+Toolchain: leanprover/lean4:v4.36.0
+Fuente en proyecto: FORMAL_N3/AuditoriaSeccion8_10.lean (lineas 121-145)
+
+1. EJECUCION EN SERIE (LEAN_NUM_THREADS=1, -j 1)
+------------------------------------------------
+- Modulo 1: Teorema595IdentidadReducidaGzC2.lean -> EXIT_CODE_1: 0
+- Modulo 2: Teorema595IdentidadReducidaGzC2Verificado.lean -> EXIT_CODE_2: 0
+- Errores: 0 | Advertencias: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+- Procesos Lean activos al cierre (LEAN_ACTIVOS): 0
+
+2. AXIOMAS CERTIFICADOS (#print axioms)
+---------------------------------------
+- CuadradosMagicos3x3.Nivel3.identidad_reducida_gz_c2
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema595.equivalencia_bicondicional_gz_c2
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema595.generalizacion_dominio_integro_595
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema595.congruencia_mod_gz_y_divisibilidades_595
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema595.puente_desde_sistema_c2_a_reducida_595
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema595.necesidad_hipotesis_gz_ne_zero_595
+    [propext]
+- MILO.Teorema595.teorema_595_maestro
+    [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACION INDEPENDIENTE EN SYMPY
+--------------------------------------
+- Script: PRUEBAS/verificar_teorema_595_sympy.py (SymPy 1.14.0)
+- Resultado: ALL_OK (factorizacion simbolica en 13 variables por gz^2, residuo
+  modulo gz, contraejemplo gz = 0, testigo positivo gz = 3 con 1755 = 9 * 195).
+
+4. ESTADO FINAL
+---------------
+CERTIFICADO INCONDICIONALMENTE EN LEAN 4.36.0 + MATHLIB (EXCLUSIVAMENTE AXIOMAS ESTANDAR).

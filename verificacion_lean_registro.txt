@@ -1,0 +1,16 @@
+﻿=== VERIFICACION FORMAL LEAN 4.36.0 + MATHLIB — TEOREMA #595 DE MILO ===
+FECHA_LOCAL_HONDA: 2026-12-22 13:21:57
+MODULO_1: Teorema595IdentidadReducidaGzC2.lean
+'CuadradosMagicos3x3.Nivel3.identidad_reducida_gz_c2' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_1: 0
+
+MODULO_2: Teorema595IdentidadReducidaGzC2Verificado.lean
+'CuadradosMagicos3x3.Nivel3.identidad_reducida_gz_c2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema595.equivalencia_bicondicional_gz_c2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema595.generalizacion_dominio_integro_595' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema595.congruencia_mod_gz_y_divisibilidades_595' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema595.puente_desde_sistema_c2_a_reducida_595' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema595.necesidad_hipotesis_gz_ne_zero_595' depends on axioms: [propext]
+'MILO.Teorema595.teorema_595_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0

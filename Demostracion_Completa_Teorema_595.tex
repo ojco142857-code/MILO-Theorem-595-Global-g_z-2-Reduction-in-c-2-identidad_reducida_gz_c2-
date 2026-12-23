@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent{\small\textbf{Tabla \thetablacnt:} #1}\par\medskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on Completa y Autocontenida del Teorema \#595 de MILO}\\[0.5em]
+{\large Reducci\'on Global Exacta por $g_z^2$ en el R\'egimen $c = 2$ con $q$ Central}\\[0.5em]
+{\normalsize Identificador Lean 4: \path{identidad_reducida_gz_c2}}\\[0.7em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad---\quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 22 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento presenta la demostraci\'on paso a paso, completa y autocontenida del Teorema \#595 del \'Indice Maestro de MILO (\path{identidad_reducida_gz_c2}, Secci\'on 8.10) junto con sus cinco motores estructurales. En el problema $9/9$ estrictamente positivo (nueve enteros positivos distintos $z_i \in \mathbb{Z}_{>0}$, primitivos, con cuadrados $+z_i^2 > 0$ y las ocho sumas m\'agicas iguales a $3E^2$), tras el cierre incondicional de los niveles $N_1$ ($\omega(E)=1$) y $N_2$ ($\omega(E)=2$), la Secci\'on 8.10 desarrolla la reducci\'on del r\'egimen $c = 2$ con primo $q$ central en el nivel triprimo $N_3$. Al extraer el factor com\'un $g_z = \gcd(R, z_0)$ de $A_1$, $z_0$ y $w_0 m$, la ecuaci\'on acoplada admite una divisi\'on exacta por $g_z^2$ que simplifica el sistema y revela una obstrucci\'on congruencial m\'odulo $g_z$.
+
+\medskip\noindent\textbf{Enunciado completo del Teorema \#595 (\path{identidad_reducida_gz_c2}).}
+\textit{Sean $g_z, P, F, Q, S, \tilde{u}, B_1, \tilde{M}, \tilde{z}_0, I, \tilde{A}_1, \eta, s_d \in \mathbb{Z}$ con $g_z \neq 0$. Si se cumple}
+\begin{align}
+P^2 \bigl((g_z \tilde{M})^2 - F^4 Q (g_z \tilde{z}_0)^2\bigr)
+&= F^2 (g_z \tilde{A}_1)\bigl(\eta S (g_z \tilde{A}_1) + 2 F (g_z \tilde{z}_0) \tilde{u} B_1 \nonumber\\
+&\quad + 4 s_d (g_z \tilde{M})(g_z \tilde{z}_0) I\bigr), \label{eq:full595}
+\end{align}
+\textit{entonces se satisface la identidad reducida}
+\begin{equation}\label{eq:red595}
+P^2 (\tilde{M}^2 - F^4 Q \tilde{z}_0^2)
+= F^2 \tilde{A}_1 (\eta S \tilde{A}_1 + 2 F \tilde{z}_0 \tilde{u} B_1 + 4 s_d g_z \tilde{M} \tilde{z}_0 I).
+\end{equation}
+
+\medskip\noindent\textbf{Motores estructurales desarrollados en esta demostraci\'on:}
+\begin{itemize}
+\item \textbf{Motor 1 (\path{equivalencia_bicondicional_gz_c2}):} equivalencia l\'ogica sin p\'erdida $\eqref{eq:full595} \iff \eqref{eq:red595}$ bajo $g_z \neq 0$.
+\item \textbf{Motor 2 (\path{generalizacion_dominio_integro_595}):} validez universal en todo dominio \'integro conmutativo $R$.
+\item \textbf{Motor 3 (\path{congruencia_mod_gz_y_divisibilidades_595}):} eliminaci\'on del t\'ermino cruzado m\'odulo $g_z$, divisibilidades por $F^2$ y $\tilde{A}_1$, y deducci\'on de $F^2 \mid \tilde{M}^2$ cuando $\gcd(F^2, P^2) = 1$.
+\item \textbf{Motor 4 (\path{puente_desde_sistema_c2_a_reducida_595}):} derivaci\'on de \eqref{eq:full595} y \eqref{eq:red595} directamente desde las ecuaciones brutas de $c = 2$.
+\item \textbf{Motor 5 (\path{necesidad_hipotesis_gz_ne_zero_595}):} contraejemplo exacto en $g_z = 0$ y testigo entero estrictamente positivo con $g_z = 3$.
+\end{itemize}
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.} El Teorema \#595 certifica incondicionalmente la reducci\'on exacta por $g_z^2$ en el r\'egimen $c = 2$ con $q$ central (Secci\'on 8.10) y sus consecuencias divisibilidad/congruencia. No cierra por s\'i solo la totalidad de $N_3$ ni resuelve el problema global $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Paso 1: Demostraci\'on paso a paso del Teorema \#595}
+
+Definimos las dos expresiones reducidas:
+\begin{align*}
+L_{\mathrm{red}} &= P^2 (\tilde{M}^2 - F^4 Q \tilde{z}_0^2), \\
+R_{\mathrm{red}} &= F^2 \tilde{A}_1 (\eta S \tilde{A}_1 + 2 F \tilde{z}_0 \tilde{u} B_1 + 4 s_d g_z \tilde{M} \tilde{z}_0 I).
+\end{align*}
+Procedemos en cuatro pasos algebraicos exactos:
+\begin{enumerate}
+\item \textbf{Factorizaci\'on exacta del primer miembro:} expandiendo los cuadrados en el lado izquierdo de \eqref{eq:full595},
+\[
+P^2 \bigl((g_z \tilde{M})^2 - F^4 Q (g_z \tilde{z}_0)^2\bigr)
+= P^2 (g_z^2 \tilde{M}^2 - F^4 Q g_z^2 \tilde{z}_0^2)
+= g_z^2 \cdot P^2 (\tilde{M}^2 - F^4 Q \tilde{z}_0^2)
+= g_z^2 L_{\mathrm{red}}.
+\]
+\item \textbf{Factorizaci\'on exacta del segundo miembro:} en el lado derecho de \eqref{eq:full595}, el factor externo aporta un primer $g_z$ ($F^2 (g_z \tilde{A}_1) = g_z F^2 \tilde{A}_1$), y cada uno de los tres t\'erminos dentro del par\'entesis contiene al menos un factor $g_z$:
+\begin{align*}
+\eta S (g_z \tilde{A}_1) &= g_z (\eta S \tilde{A}_1), \\
+2 F (g_z \tilde{z}_0) \tilde{u} B_1 &= g_z (2 F \tilde{z}_0 \tilde{u} B_1), \\
+4 s_d (g_z \tilde{M})(g_z \tilde{z}_0) I &= g_z (4 s_d g_z \tilde{M} \tilde{z}_0 I).
+\end{align*}
+Extrayendo ese segundo factor $g_z$ hacia afuera resulta
+\[
+F^2 (g_z \tilde{A}_1)(\dots) = g_z^2 \cdot F^2 \tilde{A}_1 (\eta S \tilde{A}_1 + 2 F \tilde{z}_0 \tilde{u} B_1 + 4 s_d g_z \tilde{M} \tilde{z}_0 I) = g_z^2 R_{\mathrm{red}}.
+\]
+\item \textbf{Anulaci\'on del producto en $\mathbb{Z}$:} sustituyendo ambas factorizaciones en \eqref{eq:full595} obtenemos $g_z^2 L_{\mathrm{red}} = g_z^2 R_{\mathrm{red}}$, lo cual equivale a
+\[
+g_z^2 (L_{\mathrm{red}} - R_{\mathrm{red}}) = 0.
+\]
+\item \textbf{Cancelaci\'on por integridad:} como $g_z \neq 0$ en $\mathbb{Z}$ (dominio \'integro), se tiene $g_z^2 \neq 0$. Por tanto $L_{\mathrm{red}} - R_{\mathrm{red}} = 0$, es decir $L_{\mathrm{red}} = R_{\mathrm{red}}$, que es exactamente \eqref{eq:red595}.
+\end{enumerate}
+
+\section{Paso 2: Equivalencia sin p\'erdida y extensi\'on a dominios \'integros (Motores 1 y 2)}
+
+La factorizaci\'on obtenida en el Paso 1 es completamente reversible: si se parte de $L_{\mathrm{red}} = R_{\mathrm{red}}$, multiplicar ambos miembros por $g_z^2$ entrega
+\[
+P^2 \bigl((g_z \tilde{M})^2 - F^4 Q (g_z \tilde{z}_0)^2\bigr) = g_z^2 L_{\mathrm{red}} = g_z^2 R_{\mathrm{red}} = F^2 (g_z \tilde{A}_1)(\dots),
+\]
+demostrando la equivalencia bicondicional $\eqref{eq:full595} \iff \eqref{eq:red595}$ para todo $g_z \neq 0$ (\path{equivalencia_bicondicional_gz_c2}).
+
+M\'as a\'un, en el Paso 1 no se ha utilizado el orden de $\mathbb{Z}$ ni la divisi\'on eucl\'idea, sino \'unicamente las leyes de anillo conmutativo y la ausencia de divisores de cero ($g_z \neq 0 \Rightarrow g_z^2 \neq 0$ y \path{mul_left_cancel₀}). Por consiguiente, el Teorema \#595 se extiende palabra por palabra a cualquier dominio \'integro conmutativo $R$ (\path{generalizacion_dominio_integro_595}), incluidos los anillos $\mathbb{Z}[i]$ (enteros gaussianos), $\mathbb{Z}[\sqrt{Q}]$ y los cuerpos finitos $\mathbb{F}_p$.
+
+\section{Paso 3: Graduaci\'on en $g_z$, congruencia m\'odulo $g_z$ y divisibilidades (Motor 3)}
+
+La asimetr\'ia de grados en $g_z$ entre los t\'erminos de \eqref{eq:full595} se resume en la Tabla 1:
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{5.4cm}|c|c|p{3.2cm}|}
+\hline
+\textbf{Bloque de la ecuaci\'on} & \textbf{Grado (completa)} & \textbf{Grado (reducida)} & \textbf{Comportamiento mod $g_z$} \\
+\hline
+$P^2((g_z\tilde{M})^2 - F^4 Q(g_z\tilde{z}_0)^2)$ & $2$ & $0$ & Sobrevive intacto. \\
+$F^2(g_z\tilde{A}_1)\cdot \eta S(g_z\tilde{A}_1)$ & $2$ & $0$ & Sobrevive intacto. \\
+$F^2(g_z\tilde{A}_1)\cdot 2F(g_z\tilde{z}_0)\tilde{u}B_1$ & $2$ & $0$ & Sobrevive intacto. \\
+$F^2(g_z\tilde{A}_1)\cdot 4s_d(g_z\tilde{M})(g_z\tilde{z}_0)I$ & $3$ & $1$ & \textbf{Se anula m\'odulo $g_z$}. \\
+\hline
+\end{tabular}
+\tablacaption{Graduaci\'on exacta en $g_z$ de los cuatro bloques del Teorema \#595.}
+\end{center}
+
+De la identidad reducida \eqref{eq:red595} se extraen cuatro consecuencias aritm\'eticas inmediatas certificadas en \path{congruencia_mod_gz_y_divisibilidades_595}:
+\begin{enumerate}
+\item \textbf{Eliminaci\'on m\'odulo $g_z$:} despejando el t\'ermino cruzado en \eqref{eq:red595},
+\[
+P^2(\tilde{M}^2 - F^4 Q \tilde{z}_0^2) - F^2 \tilde{A}_1 (\eta S \tilde{A}_1 + 2 F \tilde{z}_0 \tilde{u} B_1)
+= g_z \cdot (4 F^2 \tilde{A}_1 s_d \tilde{M} \tilde{z}_0 I),
+\]
+luego $g_z$ divide a la diferencia izquierda. Esto elimina el par\'ametro $I$ y el signo $s_d$ al trabajar m\'odulo $g_z$.
+\item \textbf{Divisibilidad por $F^2$:} el miembro derecho de \eqref{eq:red595} es m\'ultiplo expl\'icito de $F^2$, por lo que $F^2 \mid P^2(\tilde{M}^2 - F^4 Q \tilde{z}_0^2)$.
+\item \textbf{Divisibilidad por $\tilde{A}_1$:} an\'alogamente, $\tilde{A}_1 \mid P^2(\tilde{M}^2 - F^4 Q \tilde{z}_0^2)$.
+\item \textbf{Extracci\'on bajo coprimalidad:} si $\gcd(F^2, P^2) = 1$ (\path{IsCoprime (F^2) (P^2)}), entonces $F^2 \mid \tilde{M}^2 - F^4 Q \tilde{z}_0^2$. Escribiendo $\tilde{M}^2 - F^4 Q \tilde{z}_0^2 = F^2 k$, se obtiene
+\[
+\tilde{M}^2 = F^2 (k + F^2 Q \tilde{z}_0^2),
+\]
+de modo que $F^2 \mid \tilde{M}^2$.
+\end{enumerate}
+
+\section{Paso 4: Puente desde las ecuaciones brutas de $c = 2$ y testigos (Motores 4 y 5)}
+
+Para enlazar el Teorema \#595 directamente con las ecuaciones previas de la Secci\'on 8.10 (\path{puente_desde_sistema_c2_a_reducida_595}), partimos de
+\[
+P^2 K_A = F^2 (\eta S A_1 + 2 F z_0 \tilde{u} B_1 + 4 s_d w_0 m z_0 I), \qquad A_1 K_A = (w_0 m)^2 - F^4 Q z_0^2,
+\]
+junto con las factorizaciones $A_1 = g_z \tilde{A}_1$, $z_0 = g_z \tilde{z}_0$, $w_0 m = g_z \tilde{M}$ y $g_z \neq 0$. Eliminando $K_A$ mediante la cadena
+\begin{align*}
+P^2 \bigl((w_0 m)^2 - F^4 Q z_0^2\bigr)
+&= P^2 (A_1 K_A) = A_1 (P^2 K_A) \\
+&= F^2 A_1 (\eta S A_1 + 2 F z_0 \tilde{u} B_1 + 4 s_d w_0 m z_0 I),
+\end{align*}
+y sustituyendo $A_1, z_0, w_0 m$, obtenemos exactamente \eqref{eq:full595}; aplicando el Teorema \#595 resulta \eqref{eq:red595}.
+
+Conviene situar esta reducci\'on dentro de la arquitectura completa de \path{FORMAL_N3/AuditoriaSeccion8_10.lean}. La cadena de la Secci\'on 8.10 en $c = 2$ consta de tres eslabones consecutivos:
+\begin{enumerate}
+\item \path{divisibilidad_gz_KA_y_w0m_c2}: bajo $\gcd(g_z, P^2) = 1$, $g_z \mid A_1$ y $g_z \mid z_0$, la ecuaci\'on en $P^2 K_A$ fuerza $g_z \mid K_A$ y la ecuaci\'on en $A_1 K_A$ fuerza $g_z^2 \mid (w_0 m)^2$, de donde $g_z \mid w_0 m$ en $\mathbb{N}$ (\path{dvd_of_sq_dvd_sq_nat}).
+\item \path{identidad_reducida_gz_c2} (\textbf{Teorema \#595}): sustituyendo $A_1 = g_z \tilde{A}_1$, $z_0 = g_z \tilde{z}_0$ y $w_0 m = g_z \tilde{M}$ y cancelando $g_z^2$, se obtiene \eqref{eq:red595}, donde el t\'ermino cruzado pierde dos factores $g_z$ pero conserva uno.
+\item \path{cota_reforzada_P_gz_c2}: usando $g_z \mid K_A$ ($K_A \neq 0$) dentro de $P^4 K_A^2 < 289 F^4 P^2 Q^3$, la cota se refuerza a $g_z^2 P^2 < 289 F^4 Q^3$, comprimiendo el espacio de b\'usqueda en $g_z$ y $P$.
+\end{enumerate}
+
+Por \'ultimo, el Motor 5 (\path{necesidad_hipotesis_gz_ne_zero_595}) verifica dos instancias aritm\'eticas exactas:
+\begin{itemize}
+\item \textbf{Necesidad de $g_z \neq 0$:} fijando $g_z = 0$, $P = F = Q = \tilde{z}_0 = 1$, $\tilde{M} = 2$ y $S = \tilde{u} = B_1 = I = \tilde{A}_1 = \eta = s_d = 0$, la ecuaci\'on completa \eqref{eq:full595} se colapsa a $0 = 0$ (verdadera), mientras que la reducida \eqref{eq:red595} da $1^2(2^2 - 1^4\cdot 1\cdot 1^2) = 3 \neq 0$ (falsa).
+\item \textbf{Testigo entero estrictamente positivo con $g_z = 3$:} fijando $g_z = 3$, $S = 25$, $\tilde{M} = 14$ y $P = F = Q = \tilde{u} = B_1 = \tilde{z}_0 = I = \tilde{A}_1 = \eta = s_d = 1$, se obtiene:
+\begin{align*}
+L_{\mathrm{red}} &= 1^2 (14^2 - 1^4\cdot 1\cdot 1^2) = 196 - 1 = 195, \\
+R_{\mathrm{red}} &= 1^2\cdot 1 \cdot (25 + 2 + 4\cdot 1\cdot 3\cdot 14\cdot 1\cdot 1) = 27 + 168 = 195, \\
+L_{\mathrm{full}} &= 42^2 - 3^2 = 1764 - 9 = 1755 = 3^2 \cdot 195 = R_{\mathrm{full}}.
+\end{align*}
+Adem\'as, $L_{\mathrm{red}} - 27 = 168 = 3 \cdot 56$, ilustrando la congruencia del Motor 3 con el t\'ermino cruzado no nulo ($168 \neq 0$).
+\end{itemize}
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete consta de dos m\'odulos Lean 4.36.0 + Mathlib compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+\begin{itemize}
+\item \path{Teorema595IdentidadReducidaGzC2.lean}: extracto fiel y autocontenido de \path{identidad_reducida_gz_c2} desde \path{FORMAL_N3/AuditoriaSeccion8_10.lean} (l\'ineas 121--145), con \path{EXIT_CODE_1 = 0}.
+\item \path{Teorema595IdentidadReducidaGzC2Verificado.lean}: importa el extracto y certifica los Motores 1--5 y \path{teorema_595_maestro}, con \path{EXIT_CODE_2 = 0}.
+\end{itemize}
+El script independiente \path{PRUEBAS/verificar_teorema_595_sympy.py} (SymPy 1.14.0) confirm\'o \path{ALL_OK} para la factorizaci\'on simb\'olica en 13 variables, el residuo m\'odulo $g_z$, el contraejemplo en $g_z = 0$ y el testigo positivo en $g_z = 3$.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{5.5cm}|p{5.7cm}|p{3.8cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Papel en la demostraci\'on} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{identidad_reducida_gz_c2} & Teorema \#595 oficial (Paso 1). & \path{propext, Classical.choice, Quot.sound} \\
+\path{equivalencia_bicondicional_gz_c2} & Motor 1: equivalencia sin p\'erdida (Paso 2). & \path{propext, Classical.choice, Quot.sound} \\
+\path{generalizacion_dominio_integro_595} & Motor 2: dominios \'integros $R$ (Paso 2). & \path{propext, Classical.choice, Quot.sound} \\
+\path{congruencia_mod_gz_y_divisibilidades_595} & Motor 3: congruencia y divisibilidades (Paso 3). & \path{propext, Classical.choice, Quot.sound} \\
+\path{puente_desde_sistema_c2_a_reducida_595} & Motor 4: puente a $c = 2$ (Paso 4). & \path{propext, Classical.choice, Quot.sound} \\
+\path{necesidad_hipotesis_gz_ne_zero_595} & Motor 5: instancias $g_z = 0$ y $g_z = 3$ (Paso 4). & \path{propext} \\
+\path{teorema_595_maestro} & S\'intesis unificada del paquete (Pasos 1--4). & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Resumen de declaraciones certificadas y axiomas en Lean 4.36.0 + Mathlib.}
+\end{center}
+
+\medskip\noindent\textbf{Cierre de alcance honesto.} Todas las declaraciones compiladas exhiben \path{0 sorry}, \path{0 sorryAx}, ausencia de \path{native_decide} y dependencia exclusiva de axiomas est\'andar de Lean 4. El Teorema \#595 certifica incondicionalmente la reducci\'on exacta por $g_z^2$ en el r\'egimen $c = 2$ con $q$ central de la Secci\'on 8.10; el cierre global del nivel triprimo $N_3$ y del problema $9/9$ con $\omega(E) \ge 4$ permanecen abiertos en el proyecto MILO.
+
+\end{document}
